@@ -25,7 +25,11 @@ private repo (pull request numbers are ours):
 | Dec 5 | Read the fill right after an order lands; real fills as chart markers (`fillsAfterLanded.ts`, `fills.ts`) | #426, #428 |
 | Dec 5 | Fills in the room feed: "filled @ price" (migration `…perps_fill_room`) | #433 |
 | Dec 5 | Volume and fee metrics from fills (migration `…perps_volume_notional`) | #435 |
-| Dec 6 | **Solflare and Phantom**: wallet-added Lighthouse guards accepted through an equivalence check (`inspect.ts` `verifySignedEquivalent`) | #447 |
+| Dec 6 | **Solflare and Phantom**: wallet-added Lighthouse guards accepted through an equivalence check (`inspect.ts` `verifySignedEquivalent`); proven live with both wallets (below) | #447 |
+| Dec 6 | **Practice = Phoenix**: paper trading charges Phoenix's taker/maker fee plus our builder fee (0.085% taker) and caps leverage per Phoenix market (SOL 25x, ETH 25x, BTC 40x), in practice, battles, cups and copy trading (`lib/market/phoenixRules.ts`) | #448 |
+| Dec 6 | Practice charts SOL, BTC and ETH on Phoenix's own feed (mark, oracle, funding rate), in the terminal and in rooms (`lib/ui/practicePhoenix.ts`) | #449 |
+| Dec 6 | Arena cups on Phoenix markets (`phx:SOL`, `phx:BTC`, `phx:ETH`), migration `…cup_phoenix_markets` | #451 |
+| Dec 6 | One market name everywhere, Phoenix's own (`SOL-PERP`) | #439 |
 
 ## How an order flows
 
@@ -57,16 +61,30 @@ All prepared, inspected and sent by ChartRunner, signed by the trader's wallet:
 | Dec 4 20:40 | Close | `4ff31sjiEwxQYCKdxgySsKg2TTWrrEHG5Ewj1AZRWkd7jgRNV6kboY6Wv6ceLxQMGdpDyPS3fdxKwSgKsdVxzEFq` |
 | Dec 5 22:33 | Market long 0.02 SOL, fill @ 56.87, in the room feed ~14 s later | `PmZA7nhGnAJpiSmVTfeoahHsFa1GX2em5Y7G7LbPS2a8NoLyaxArSUrsDM5WnYHNsPkEBX6f1LW4r1pePuVS66C` |
 | Dec 5 22:36 | Close @ 56.60 | `4M1LCJHMuQ61bwvDXQ1CBFaSVwdZSPdEvRbsvjfsH4xYehK16CuoMmgcKRJrPpH9RT5aBS1bzeZuB5dRAqyL3FAC` |
+| Dec 6 19:41 | **Phantom**: register a new wallet. Phantom added 5 Lighthouse instructions and its own compute budget (2 → 9 instructions); accepted as equivalent, Phoenix onboarder still co-signed | `28TpVcQR8iRXzUHnPjQWw5PArMy8117DN2h3qkBBpG9a8fG3tF7zLWoqeCRsRKh9TcQnCksqJdn5apVhcod1c8zd` |
+| Dec 6 19:41 | Phantom: deposit | `39XPCdXEQBCv1eXuwTQwgLe4W1pNzyJXGqX5AU4LUNDK3mmaUapDLTyeftNT73LNXfLf96AEx6jvQ6firzWU6Kmt` |
+| Dec 6 19:42 | Phantom: market long | `dmUrVnQj2onfoxUMfVMxPBXAkC48G9tKPK7152FQd8c1PRf66ED2ZytdjVYGMdR74tKP4PQD9834JMFEkb9mxZr` |
+| Dec 6 19:43 | Phantom: close | `c1yCtD8B1bxYdt4rfxboJou1Nb4wxz4U51aBAAQwynFj5vqFKqJxtu5PUHwsjuew4shaEhoo1E76VDujJxMyMtB` |
+| Dec 6 20:29 | **Solflare**: market long (Lighthouse added, budget raised, lookups rebuilt; accepted) | `5NkWuhQ8N5svvvhRMFddk5Hx78NXDvLs3pA1DRjmwiPD4ScoD2wyULMjFJAeUKFWK2EJfm35o8Krq5pcDStofCsu` |
+| Dec 6 20:29 | Solflare: close | `4C1v2JtsJzfBZ2ZgHvffRwGtLbCN51N1xYy9DTC24oFgEiUfDobEkpvhJR3H5A5t5UFoePv6zargQsuLzsELQAbk` |
+| Dec 6 20:30 | Solflare: deposit | `5sHHt8WHJbna6So4PftgzYWnPwvdTrWmvmxKFRxDwQH2W6RmrcezUN2zjVGVUui6FrkFqqdfb6xHSPrk6LUGvQGJ` |
+| Dec 6 20:30 | Solflare: withdraw | `4y3Zv6j9pwQ6xKBxWC1qMUACSt52f8ZuJK6kBVRF7QPdD8CysDDCaSzvcT8s3WFddd8E27xocm8JmDH4c84aKkzP` |
+
+Every wallet-edited transaction is logged on our server with what the wallet changed, e.g.
+`[perps] wallet-edited transaction accepted: kind=order; added: lighthouse(d6,a1,signer,rw); budget changed (limit
+294792, price 58519 -> limit 314792, price 100000); blockhash same; lookups rebuilt; instructions 6 -> 7`.
 
 Builder fee collected on-chain by ChartRunner's builder account (authority
 `FNPSXjS3WNkaHjwkeKNv3DF9xDbqsYriZJm7XTzbnZf9`): 2,314 raw USDC units (0.002314 USDC) at slot 478218853, from the test
 trades above. Real money is capped and kept off for the public until our legal opinion is in; trades above were made on
-our hosted preview with a $1 cap.
+our hosted preview with a $1–10 cap.
 
 ## Files
 
 - `apps/web/lib/perps/`: the integration (README with every check and every measurement), tests (`__tests__/`)
 - `apps/web/lib/swap/resolved.ts`: the resolved-account equivalence shared with swaps (#160)
 - `apps/web/lib/region/`: jurisdiction policy (geofencing, allowlist mode)
+- `apps/web/lib/market/phoenixRules.ts`: Phoenix's fee and leverage per market, used by every paper engine
+- `apps/web/lib/ui/practicePhoenix.ts`: which practice charts read Phoenix's feed
 - `apps/web/components/perps/useTxFlow.ts`: the client's prepare → sign → execute → status loop
-- `supabase/migrations/2026120*`: this week's perps migrations
+- `supabase/migrations/2026120*`: this week's perps and cup migrations
