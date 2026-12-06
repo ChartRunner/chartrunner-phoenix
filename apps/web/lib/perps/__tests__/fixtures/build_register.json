@@ -1,0 +1,140 @@
+{
+ "instructions": [
+  {
+   "data": [
+    75,
+    243,
+    224,
+    167,
+    1,
+    5,
+    51,
+    32,
+    32,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "keys": [
+    {
+     "pubkey": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "GdxfTLSsdSY37G6fZoYtdGDSfgFnbT2EmRpuePZxWShS",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "95or1bw4mkCnTx3QRnFXg6crAC958SQpexdGNzWR84Fr",
+     "isSigner": true,
+     "isWritable": true
+    },
+    {
+     "pubkey": "95or1bw4mkCnTx3QRnFXg6crAC958SQpexdGNzWR84Fr",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "2oqX7pkcqk3j35C13q6y6N17rUFiY2HfkKceHzpdP5jr",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "11111111111111111111111111111111",
+     "isSigner": false,
+     "isWritable": false
+    }
+   ],
+   "programId": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih"
+  },
+  {
+   "data": [
+    207,
+    170,
+    17,
+    21,
+    53,
+    35,
+    88,
+    151,
+    6,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    3,
+    1,
+    2,
+    1,
+    4,
+    1,
+    5,
+    1
+   ],
+   "keys": [
+    {
+     "pubkey": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "GdxfTLSsdSY37G6fZoYtdGDSfgFnbT2EmRpuePZxWShS",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "EzkM8YbCkBLaCqX2cdxtMyxfTLpKui3mWQWnhe5w2P4Z",
+     "isSigner": true,
+     "isWritable": false
+    },
+    {
+     "pubkey": "6UCimUpRW2CGh3ESJm3S59c4WcCaVLYcpPPbbrfX2nzr",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "2oqX7pkcqk3j35C13q6y6N17rUFiY2HfkKceHzpdP5jr",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "HCrPXLByGqRh2szQi3gj7oRdRVBNi1gccAyn4CQCT3HK",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+     "isSigner": false,
+     "isWritable": true
+    }
+   ],
+   "programId": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih"
+  }
+ ],
+ "traderPda": "2oqX7pkcqk3j35C13q6y6N17rUFiY2HfkKceHzpdP5jr",
+ "traderOnboarder": "EzkM8YbCkBLaCqX2cdxtMyxfTLpKui3mWQWnhe5w2P4Z",
+ "txFeePayer": "95or1bw4mkCnTx3QRnFXg6crAC958SQpexdGNzWR84Fr",
+ "maxPositions": 32,
+ "includeRegisterTrader": true
+}

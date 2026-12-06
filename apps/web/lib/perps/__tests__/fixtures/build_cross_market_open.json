@@ -1,0 +1,172 @@
+{
+ "recordedWith": "@ellipsis-labs/rise 0.7.9",
+ "request": {
+  "symbol": "SOL",
+  "side": "bid",
+  "numBaseLots": 10,
+  "maxPriceInTicks": 12200,
+  "isReduceOnly": false
+ },
+ "instructions": [
+  {
+   "programId": "F1ightu9cujFYo34k9CabifLrJT8qzfDVM2Q7BqhJn2W",
+   "keys": [
+    {
+     "pubkey": "8nccjm9jfLCCLvwEsuWy9N6Afanv32FkCBSvryuZeQc5",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "2vFtRdBS66cxpHFokBj48iQvSFZAZqnYwhioC3PFru6t",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "BUqkPUR9XpeWjPtZ6KBQG5nQ7P4LU4xrMXwJpDXWTGyq",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "CJSGF3EqYfqkSwEo2bEgV6gusqgWdMywjPUxCy7E354N",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "95or1bw4mkCnTx3QRnFXg6crAC958SQpexdGNzWR84Fr",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "GdxfTLSsdSY37G6fZoYtdGDSfgFnbT2EmRpuePZxWShS",
+     "isSigner": false,
+     "isWritable": false
+    },
+    {
+     "pubkey": "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "95or1bw4mkCnTx3QRnFXg6crAC958SQpexdGNzWR84Fr",
+     "isSigner": true,
+     "isWritable": false
+    },
+    {
+     "pubkey": "2oqX7pkcqk3j35C13q6y6N17rUFiY2HfkKceHzpdP5jr",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "HCrPXLByGqRh2szQi3gj7oRdRVBNi1gccAyn4CQCT3HK",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+     "isSigner": false,
+     "isWritable": true
+    },
+    {
+     "pubkey": "EVhkquLbfm5rDRXtZu9FoyDSXX5mYq2EYU6yD8zfKEqM",
+     "isSigner": false,
+     "isWritable": true
+    }
+   ],
+   "data": [
+    24,
+    154,
+    56,
+    104,
+    106,
+    8,
+    35,
+    7,
+    90,
+    118,
+    192,
+    252,
+    192,
+    99,
+    39,
+    145,
+    2,
+    0,
+    1,
+    168,
+    47,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "recordedWith": "@ellipsis-labs/rise 0.7.9",
+ "program": "RiSeVw3ZjNfsaXPRb4mgaqYaEEt41pNNJoDvVh7pgQj",
+ "returnVersion": 1,
+ "viewMargin": {
+  "programId": "RiSeVw3ZjNfsaXPRb4mgaqYaEEt41pNNJoDvVh7pgQj",
+  "keys": [
+   {
+    "pubkey": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "HCrPXLByGqRh2szQi3gj7oRdRVBNi1gccAyn4CQCT3HK",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2oqX7pkcqk3j35C13q6y6N17rUFiY2HfkKceHzpdP5jr",
+    "isSigner": false,
+    "isWritable": false
+   }
+  ],
+  "data": [
+   178,
+   10,
+   124,
+   173,
+   236,
+   210,
+   117,
+   6
+  ]
+ },
+ "viewLiquidationPriceSol": {
+  "programId": "RiSeVw3ZjNfsaXPRb4mgaqYaEEt41pNNJoDvVh7pgQj",
+  "keys": [
+   {
+    "pubkey": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "HCrPXLByGqRh2szQi3gj7oRdRVBNi1gccAyn4CQCT3HK",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+    "isSigner": false,
+    "isWritable": false
+   },
+   {
+    "pubkey": "2oqX7pkcqk3j35C13q6y6N17rUFiY2HfkKceHzpdP5jr",
+    "isSigner": false,
+    "isWritable": false
+   }
+  ],
+  "data": [
+   249,
+   201,
+   188,
+   96,
+   44,
+   104,
+   68,
+   20,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "returns": [
+  {
+   "hex": "3f25ff3d9d5b5f9501000300010200003ba9c5b10000000041bfe9ac0000000002180d8f00000000033717890000000044a7dc1d00000000a553ee0e00000000767d65160000000047eef805000000002877fc0200000000061624fbffffffff051624fbffffffffc7cfffffffffffff",
+   "decoded": {
+    "kind": "view_margin",
+    "magic": {
+     "decimal": "10763422365346899263",
+     "hex": "0x955f5b9d3dff253f"
+    },
+    "version": 1,
+    "positionCount": 3,
+    "riskState": {
+     "code": 1,
+     "label": "unhealthy"
+    },
+    "riskTier": {
+     "code": 2,
+     "label": "cancellable"
+    },
+    "isLiquidatable": false,
+    "collateralQuoteLots": "2982521147",
+    "effectiveCollateralQuoteLots": "2901000001",
+    "freeCollateralQuoteLots": "2400000002",
+    "withdrawableCollateralQuoteLots": "2300000003",
+    "initialMarginQuoteLots": "501000004",
+    "maintenanceMarginQuoteLots": "250500005",
+    "cancelMarginQuoteLots": "375750006",
+    "backstopMarginQuoteLots": "100200007",
+    "highRiskMarginQuoteLots": "50100008",
+    "unrealizedPnlQuoteLots": "-81521146",
+    "discountedUnrealizedPnlQuoteLots": "-81521147",
+    "unsettledFundingQuoteLots": "-12345"
+   }
+  },
+  {
+   "hex": "4168ef60b1343dd20200000001000101a323000000000000b02e000000000000f82a00000000000041bfe9ac00000000a553ee0e00000000",
+   "decoded": {
+    "kind": "view_liquidation_price",
+    "magic": {
+     "decimal": "15149322657984374849",
+     "hex": "0xd23d34b160ef6841"
+    },
+    "assetId": 2,
+    "version": 1,
+    "status": {
+     "code": 1,
+     "label": "found"
+    },
+    "side": {
+     "code": 1,
+     "label": "long"
+    },
+    "liquidationPriceTicks": "9123",
+    "markPriceTicks": "11952",
+    "entryPriceQuoteLotsPerBaseLot": "11000",
+    "effectiveCollateralQuoteLots": "2901000001",
+    "maintenanceMarginQuoteLots": "250500005"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "authority": "95or1bw4mkCnTx3QRnFXg6crAC958SQpexdGNzWR84Fr",
+ "traderPdaIndex": 0,
+ "slot": 452862602,
+ "slotIndex": 918,
+ "snapshot": {
+  "version": 1,
+  "capabilities": {
+   "flags": 62,
+   "state": "cold",
+   "capabilities": {
+    "placeLimitOrder": {
+     "immediate": false,
+     "viaColdActivation": true
+    },
+    "placeMarketOrder": {
+     "immediate": true
+    },
+    "riskIncreasingTrade": {
+     "immediate": true
+    },
+    "riskReducingTrade": {
+     "immediate": true
+    },
+    "depositCollateral": {
+     "immediate": true
+    },
+    "withdrawCollateral": {
+     "immediate": true
+    }
+   }
+  },
+  "makerFeeOverrideMultiplier": 1,
+  "takerFeeOverrideMultiplier": 0,
+  "subaccounts": [
+   {
+    "subaccountIndex": 0,
+    "sequence": 0,
+    "collateral": "2982521147",
+    "spotCollaterals": [
+     {
+      "assetIndex": 4294901760,
+      "symbol": "SOL",
+      "balance": "0",
+      "decimals": 9,
+      "maxBalance": "500000000000"
+     }
+    ],
+    "cooldownStatus": {
+     "lastDepositSlot": 447870100,
+     "cooldownPeriodInSlots": 0
+    },
+    "positions": []
+   },
+   {
+    "subaccountIndex": 5,
+    "sequence": 0,
+    "collateral": "1456400",
+    "spotCollaterals": [
+     {
+      "assetIndex": 4294901760,
+      "symbol": "SOL",
+      "balance": "0",
+      "decimals": 9,
+      "maxBalance": "500000000000"
+     }
+    ],
+    "cooldownStatus": {
+     "lastDepositSlot": 447870100,
+     "cooldownPeriodInSlots": 0
+    },
+    "positions": [
+     {
+      "symbol": "SKR",
+      "positionSequenceNumber": "204",
+      "basePositionLots": "6",
+      "entryPriceTicks": "17130",
+      "entryPriceUsd": "0.01713",
+      "virtualQuotePositionLots": "-102780",
+      "unsettledFundingQuoteLots": "0",
+      "accumulatedFundingQuoteLots": "0",
+      "takeProfitTriggers": [],
+      "stopLossTriggers": [],
+      "conditionalTakeProfitTriggers": [],
+      "conditionalStopLossTriggers": []
+     }
+    ]
+   }
+  ]
+ }
+}
