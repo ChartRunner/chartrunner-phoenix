@@ -9,7 +9,7 @@ This repository contains the Phoenix integration as it lives in our private mono
 judges can read what was built. It is an extract, not a standalone package: it imports the rest of the app (`@/lib/...`)
 and will not build on its own. Shared for review; all rights reserved.
 
-## Built during the hackathon (Dec 1–8)
+## Built during the hackathon (Dec 1–7)
 
 ChartRunner existed before (practice game, rooms, charts, a first Phoenix order path). New this week, merged in our
 private repo (pull request numbers are ours):
@@ -30,6 +30,11 @@ private repo (pull request numbers are ours):
 | Dec 6 | Practice charts SOL, BTC and ETH on Phoenix's own feed (mark, oracle, funding rate), in the terminal and in rooms (`lib/ui/practicePhoenix.ts`) | #449 |
 | Dec 6 | Arena cups on Phoenix markets (`phx:SOL`, `phx:BTC`, `phx:ETH`), migration `…cup_phoenix_markets` | #451 |
 | Dec 6 | One market name everywhere, Phoenix's own (`SOL-PERP`) | #439 |
+| Dec 7 | Practice positions on Phoenix pay or receive Phoenix's hourly funding (`lib/sim/usePracticeFunding.ts`) | #454 |
+| Dec 7 | Arena offers live SIM cups on the Phoenix perps again, with "Host a cup" (`lib/cups/rules.ts` `PHX_CUP_MARKETS`) | #455, #459 |
+| Dec 7 | Runner runs on a Phoenix chart are scored on Phoenix's own published candles (`lib/runs/runVenue.ts`, `lib/runs/phoenixWindow.ts`, migration `…run_venue`) | #456 |
+| Dec 7 | Market picker: Favorites / Perps / Spot tabs, each row names the venue whose price it shows (Phoenix for perps) | #458 |
+| Dec 7 | **Released to production** (app.chartrunner.xyz, main `e0deb1bd`): practice, cups, battles and scored runs on Phoenix | #452 |
 
 ## How an order flows
 
@@ -76,8 +81,9 @@ Every wallet-edited transaction is logged on our server with what the wallet cha
 
 Builder fee collected on-chain by ChartRunner's builder account (authority
 `FNPSXjS3WNkaHjwkeKNv3DF9xDbqsYriZJm7XTzbnZf9`): 2,314 raw USDC units (0.002314 USDC) at slot 478218853, from the test
-trades above. Real money is capped and kept off for the public until our legal opinion is in; trades above were made on
-our hosted preview with a $1–10 cap.
+trades above. Real money stays off for the public in production until geofencing and an allowlist are switched on; trades above were
+made on our hosted preview with a $1–10 cap. Judges who want to test the real path: message @ssjjul3 and we open a
+test window on the hosted preview.
 
 ## Files
 
