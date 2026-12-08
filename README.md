@@ -15,6 +15,7 @@ and will not build on its own. Shared for review; all rights reserved.
 |---|---|
 | **Try it** | [app.chartrunner.xyz/terminal?s=SOLUSDT](https://app.chartrunner.xyz/terminal?s=SOLUSDT): practice on Phoenix prices, fees and leverage (real money is off for the public) |
 | **Latest proof** | Dec 8, Solflare on mainnet: [deposit](https://explorer.solana.com/tx/5y1M3gMJQYLx7TWipDWSDXzZGuXbmTWJTqaAsxmHozr2kw4r9eRUr7mX3ppVybbVV6ALFnEnkW8Dd9SKAMBr8DsV) → [market long 0.04 SOL, 3×](https://explorer.solana.com/tx/3nsQTwHpVN7wxBqjJkBbnsnfBaoMM5hEEsAus9hWehce3d22p8h23bUTPTgN7v3aBFQHtNHSNDheDUiGFuabyU8a) → [close](https://explorer.solana.com/tx/4sr72bSKcmLC6F2g8pmQ5pxPMcGTVqrHSLfycd5dUGVkDbX3Aiy4rmZSemL2WW7TTB69Ki4jExcG6awxQLoELXqc), all finalized |
+| **Wallets tested** | **Backpack** (Dec 4–5), **Phantom** (Dec 6), **Solflare** (Dec 6, Dec 8), all on mainnet with real Phoenix orders. Backpack signs exactly what we prepared; Phantom and Solflare add Lighthouse guards, which our equivalence check accepts |
 | **The core check** | [`inspect.ts`](apps/web/lib/perps/inspect.ts): every transaction is decoded before a wallet sees it; wallet edits (Lighthouse) are accepted only if the meaning is unchanged |
 | **Server never signs** | [`nosigning.test.ts`](apps/web/lib/perps/__tests__/nosigning.test.ts) |
 | **Module docs** | [`lib/perps/README.md`](apps/web/lib/perps/README.md): every check and every measurement |
@@ -72,12 +73,12 @@ All prepared, inspected and sent by ChartRunner, signed by the trader's wallet. 
 
 | UTC | Step | Signature |
 |---|---|---|
-| Dec 4 18:25 | Register a never-invited wallet (Phoenix onboarder co-signs) | [`3PpStaAh…H3Sryd`](https://explorer.solana.com/tx/3PpStaAhXTHaSAhX72HC4qeb8uctVa7kzke5G9B43HfnrBNEgHSjZxviueqYKZyxqW4dreXMBs438VZ6nGH3Sryd) |
-| Dec 4 18:37 | Deposit 1 USDC | [`5LpicNS8…7me9sD`](https://explorer.solana.com/tx/5LpicNS8xb6zaqEvK9dAfEish4qeZZDrbZEZ3zSsA5YuwJby99HoVM77DokZnKtviAtCzpbaotmUKtbEsi7me9sD) |
-| Dec 4 20:32 | Market short | [`WtHYa58F…foke7g`](https://explorer.solana.com/tx/WtHYa58FLFaBYZYjWX87KMVGQdw1qASkJepqZwEeWPtDzpTMiSMKHtRCHiveW4Pwe3puz3mtykEM7vaM1foke7g) |
-| Dec 4 20:40 | Close | [`4ff31sji…VxzEFq`](https://explorer.solana.com/tx/4ff31sjiEwxQYCKdxgySsKg2TTWrrEHG5Ewj1AZRWkd7jgRNV6kboY6Wv6ceLxQMGdpDyPS3fdxKwSgKsdVxzEFq) |
-| Dec 5 22:33 | Market long 0.02 SOL, fill @ 56.87, in the room feed ~14 s later | [`PmZA7nhG…uVS66C`](https://explorer.solana.com/tx/PmZA7nhGnAJpiSmVTfeoahHsFa1GX2em5Y7G7LbPS2a8NoLyaxArSUrsDM5WnYHNsPkEBX6f1LW4r1pePuVS66C) |
-| Dec 5 22:36 | Close @ 56.60 | [`4M1LCJHM…yL3FAC`](https://explorer.solana.com/tx/4M1LCJHMuQ61bwvDXQ1CBFaSVwdZSPdEvRbsvjfsH4xYehK16CuoMmgcKRJrPpH9RT5aBS1bzeZuB5dRAqyL3FAC) |
+| Dec 4 18:25 | **Backpack**: register a never-invited wallet (Phoenix onboarder co-signs) | [`3PpStaAh…H3Sryd`](https://explorer.solana.com/tx/3PpStaAhXTHaSAhX72HC4qeb8uctVa7kzke5G9B43HfnrBNEgHSjZxviueqYKZyxqW4dreXMBs438VZ6nGH3Sryd) |
+| Dec 4 18:37 | Backpack: deposit 1 USDC | [`5LpicNS8…7me9sD`](https://explorer.solana.com/tx/5LpicNS8xb6zaqEvK9dAfEish4qeZZDrbZEZ3zSsA5YuwJby99HoVM77DokZnKtviAtCzpbaotmUKtbEsi7me9sD) |
+| Dec 4 20:32 | Backpack: market short | [`WtHYa58F…foke7g`](https://explorer.solana.com/tx/WtHYa58FLFaBYZYjWX87KMVGQdw1qASkJepqZwEeWPtDzpTMiSMKHtRCHiveW4Pwe3puz3mtykEM7vaM1foke7g) |
+| Dec 4 20:40 | Backpack: close | [`4ff31sji…VxzEFq`](https://explorer.solana.com/tx/4ff31sjiEwxQYCKdxgySsKg2TTWrrEHG5Ewj1AZRWkd7jgRNV6kboY6Wv6ceLxQMGdpDyPS3fdxKwSgKsdVxzEFq) |
+| Dec 5 22:33 | Backpack: market long 0.02 SOL, fill @ 56.87, in the room feed ~14 s later | [`PmZA7nhG…uVS66C`](https://explorer.solana.com/tx/PmZA7nhGnAJpiSmVTfeoahHsFa1GX2em5Y7G7LbPS2a8NoLyaxArSUrsDM5WnYHNsPkEBX6f1LW4r1pePuVS66C) |
+| Dec 5 22:36 | Backpack: close @ 56.60 | [`4M1LCJHM…yL3FAC`](https://explorer.solana.com/tx/4M1LCJHMuQ61bwvDXQ1CBFaSVwdZSPdEvRbsvjfsH4xYehK16CuoMmgcKRJrPpH9RT5aBS1bzeZuB5dRAqyL3FAC) |
 | Dec 6 19:41 | **Phantom**: register a new wallet. Phantom added 5 Lighthouse instructions and its own compute budget (2 → 9 instructions); accepted as equivalent, Phoenix onboarder still co-signed | [`28TpVcQR…d1c8zd`](https://explorer.solana.com/tx/28TpVcQR8iRXzUHnPjQWw5PArMy8117DN2h3qkBBpG9a8fG3tF7zLWoqeCRsRKh9TcQnCksqJdn5apVhcod1c8zd) |
 | Dec 6 19:41 | Phantom: deposit | [`39XPCdXE…WU6Kmt`](https://explorer.solana.com/tx/39XPCdXEQBCv1eXuwTQwgLe4W1pNzyJXGqX5AU4LUNDK3mmaUapDLTyeftNT73LNXfLf96AEx6jvQ6firzWU6Kmt) |
 | Dec 6 19:42 | Phantom: market long | [`dmUrVnQj…b9mxZr`](https://explorer.solana.com/tx/dmUrVnQj2onfoxUMfVMxPBXAkC48G9tKPK7152FQd8c1PRf66ED2ZytdjVYGMdR74tKP4PQD9834JMFEkb9mxZr) |
