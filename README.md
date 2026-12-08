@@ -9,7 +9,18 @@ This repository contains the Phoenix integration as it lives in our private mono
 judges can read what was built. It is an extract, not a standalone package: it imports the rest of the app (`@/lib/...`)
 and will not build on its own. Shared for review; all rights reserved.
 
-## Built during the hackathon (Dec 1–7)
+## At a glance
+
+| | |
+|---|---|
+| **Try it** | [app.chartrunner.xyz/terminal?s=SOLUSDT](https://app.chartrunner.xyz/terminal?s=SOLUSDT): practice on Phoenix prices, fees and leverage (real money is off for the public) |
+| **Latest proof** | Dec 8, Solflare on mainnet: [deposit](https://explorer.solana.com/tx/5y1M3gMJQYLx7TWipDWSDXzZGuXbmTWJTqaAsxmHozr2kw4r9eRUr7mX3ppVybbVV6ALFnEnkW8Dd9SKAMBr8DsV) → [market long 0.04 SOL, 3×](https://explorer.solana.com/tx/3nsQTwHpVN7wxBqjJkBbnsnfBaoMM5hEEsAus9hWehce3d22p8h23bUTPTgN7v3aBFQHtNHSNDheDUiGFuabyU8a) → [close](https://explorer.solana.com/tx/4sr72bSKcmLC6F2g8pmQ5pxPMcGTVqrHSLfycd5dUGVkDbX3Aiy4rmZSemL2WW7TTB69Ki4jExcG6awxQLoELXqc), all finalized |
+| **The core check** | [`inspect.ts`](apps/web/lib/perps/inspect.ts): every transaction is decoded before a wallet sees it; wallet edits (Lighthouse) are accepted only if the meaning is unchanged |
+| **Server never signs** | [`nosigning.test.ts`](apps/web/lib/perps/__tests__/nosigning.test.ts) |
+| **Module docs** | [`lib/perps/README.md`](apps/web/lib/perps/README.md): every check and every measurement |
+| **Judges** | message @ssjjul3 and we open a real-money test window on the hosted preview |
+
+## Built during the hackathon (Dec 1–8)
 
 ChartRunner existed before (practice game, rooms, charts, a first Phoenix order path). New this week, merged in our
 private repo (pull request numbers are ours):
@@ -35,6 +46,7 @@ private repo (pull request numbers are ours):
 | Dec 7 | Runner runs on a Phoenix chart are scored on Phoenix's own published candles (`lib/runs/runVenue.ts`, `lib/runs/phoenixWindow.ts`, migration `…run_venue`) | #456 |
 | Dec 7 | Market picker: Favorites / Perps / Spot tabs, each row names the venue whose price it shows (Phoenix for perps) | #458 |
 | Dec 7 | **Released to production** (app.chartrunner.xyz, main `e0deb1bd`): practice, cups, battles and scored runs on Phoenix | #452 |
+| Dec 8 | Live trade recorded for the technical video: Solflare deposit, market long, close, fills shown on the chart (signatures below) | – |
 
 ## How an order flows
 
@@ -56,24 +68,27 @@ The server never signs (`__tests__/nosigning.test.ts`). Everything it hands to a
 
 ## On-chain proof (Solana mainnet, Phoenix perps, via ChartRunner)
 
-All prepared, inspected and sent by ChartRunner, signed by the trader's wallet:
+All prepared, inspected and sent by ChartRunner, signed by the trader's wallet. Every signature links to Solana Explorer; all are finalized with no error (checked Dec 8):
 
 | UTC | Step | Signature |
 |---|---|---|
-| Dec 4 18:25 | Register a never-invited wallet (Phoenix onboarder co-signs) | `3PpStaAhXTHaSAhX72HC4qeb8uctVa7kzke5G9B43HfnrBNEgHSjZxviueqYKZyxqW4dreXMBs438VZ6nGH3Sryd` |
-| Dec 4 18:37 | Deposit 1 USDC | `5LpicNS8xb6zaqEvK9dAfEish4qeZZDrbZEZ3zSsA5YuwJby99HoVM77DokZnKtviAtCzpbaotmUKtbEsi7me9sD` |
-| Dec 4 20:32 | Market short | `WtHYa58FLFaBYZYjWX87KMVGQdw1qASkJepqZwEeWPtDzpTMiSMKHtRCHiveW4Pwe3puz3mtykEM7vaM1foke7g` |
-| Dec 4 20:40 | Close | `4ff31sjiEwxQYCKdxgySsKg2TTWrrEHG5Ewj1AZRWkd7jgRNV6kboY6Wv6ceLxQMGdpDyPS3fdxKwSgKsdVxzEFq` |
-| Dec 5 22:33 | Market long 0.02 SOL, fill @ 56.87, in the room feed ~14 s later | `PmZA7nhGnAJpiSmVTfeoahHsFa1GX2em5Y7G7LbPS2a8NoLyaxArSUrsDM5WnYHNsPkEBX6f1LW4r1pePuVS66C` |
-| Dec 5 22:36 | Close @ 56.60 | `4M1LCJHMuQ61bwvDXQ1CBFaSVwdZSPdEvRbsvjfsH4xYehK16CuoMmgcKRJrPpH9RT5aBS1bzeZuB5dRAqyL3FAC` |
-| Dec 6 19:41 | **Phantom**: register a new wallet. Phantom added 5 Lighthouse instructions and its own compute budget (2 → 9 instructions); accepted as equivalent, Phoenix onboarder still co-signed | `28TpVcQR8iRXzUHnPjQWw5PArMy8117DN2h3qkBBpG9a8fG3tF7zLWoqeCRsRKh9TcQnCksqJdn5apVhcod1c8zd` |
-| Dec 6 19:41 | Phantom: deposit | `39XPCdXEQBCv1eXuwTQwgLe4W1pNzyJXGqX5AU4LUNDK3mmaUapDLTyeftNT73LNXfLf96AEx6jvQ6firzWU6Kmt` |
-| Dec 6 19:42 | Phantom: market long | `dmUrVnQj2onfoxUMfVMxPBXAkC48G9tKPK7152FQd8c1PRf66ED2ZytdjVYGMdR74tKP4PQD9834JMFEkb9mxZr` |
-| Dec 6 19:43 | Phantom: close | `c1yCtD8B1bxYdt4rfxboJou1Nb4wxz4U51aBAAQwynFj5vqFKqJxtu5PUHwsjuew4shaEhoo1E76VDujJxMyMtB` |
-| Dec 6 20:29 | **Solflare**: market long (Lighthouse added, budget raised, lookups rebuilt; accepted) | `5NkWuhQ8N5svvvhRMFddk5Hx78NXDvLs3pA1DRjmwiPD4ScoD2wyULMjFJAeUKFWK2EJfm35o8Krq5pcDStofCsu` |
-| Dec 6 20:29 | Solflare: close | `4C1v2JtsJzfBZ2ZgHvffRwGtLbCN51N1xYy9DTC24oFgEiUfDobEkpvhJR3H5A5t5UFoePv6zargQsuLzsELQAbk` |
-| Dec 6 20:30 | Solflare: deposit | `5sHHt8WHJbna6So4PftgzYWnPwvdTrWmvmxKFRxDwQH2W6RmrcezUN2zjVGVUui6FrkFqqdfb6xHSPrk6LUGvQGJ` |
-| Dec 6 20:30 | Solflare: withdraw | `4y3Zv6j9pwQ6xKBxWC1qMUACSt52f8ZuJK6kBVRF7QPdD8CysDDCaSzvcT8s3WFddd8E27xocm8JmDH4c84aKkzP` |
+| Dec 4 18:25 | Register a never-invited wallet (Phoenix onboarder co-signs) | [`3PpStaAh…H3Sryd`](https://explorer.solana.com/tx/3PpStaAhXTHaSAhX72HC4qeb8uctVa7kzke5G9B43HfnrBNEgHSjZxviueqYKZyxqW4dreXMBs438VZ6nGH3Sryd) |
+| Dec 4 18:37 | Deposit 1 USDC | [`5LpicNS8…7me9sD`](https://explorer.solana.com/tx/5LpicNS8xb6zaqEvK9dAfEish4qeZZDrbZEZ3zSsA5YuwJby99HoVM77DokZnKtviAtCzpbaotmUKtbEsi7me9sD) |
+| Dec 4 20:32 | Market short | [`WtHYa58F…foke7g`](https://explorer.solana.com/tx/WtHYa58FLFaBYZYjWX87KMVGQdw1qASkJepqZwEeWPtDzpTMiSMKHtRCHiveW4Pwe3puz3mtykEM7vaM1foke7g) |
+| Dec 4 20:40 | Close | [`4ff31sji…VxzEFq`](https://explorer.solana.com/tx/4ff31sjiEwxQYCKdxgySsKg2TTWrrEHG5Ewj1AZRWkd7jgRNV6kboY6Wv6ceLxQMGdpDyPS3fdxKwSgKsdVxzEFq) |
+| Dec 5 22:33 | Market long 0.02 SOL, fill @ 56.87, in the room feed ~14 s later | [`PmZA7nhG…uVS66C`](https://explorer.solana.com/tx/PmZA7nhGnAJpiSmVTfeoahHsFa1GX2em5Y7G7LbPS2a8NoLyaxArSUrsDM5WnYHNsPkEBX6f1LW4r1pePuVS66C) |
+| Dec 5 22:36 | Close @ 56.60 | [`4M1LCJHM…yL3FAC`](https://explorer.solana.com/tx/4M1LCJHMuQ61bwvDXQ1CBFaSVwdZSPdEvRbsvjfsH4xYehK16CuoMmgcKRJrPpH9RT5aBS1bzeZuB5dRAqyL3FAC) |
+| Dec 6 19:41 | **Phantom**: register a new wallet. Phantom added 5 Lighthouse instructions and its own compute budget (2 → 9 instructions); accepted as equivalent, Phoenix onboarder still co-signed | [`28TpVcQR…d1c8zd`](https://explorer.solana.com/tx/28TpVcQR8iRXzUHnPjQWw5PArMy8117DN2h3qkBBpG9a8fG3tF7zLWoqeCRsRKh9TcQnCksqJdn5apVhcod1c8zd) |
+| Dec 6 19:41 | Phantom: deposit | [`39XPCdXE…WU6Kmt`](https://explorer.solana.com/tx/39XPCdXEQBCv1eXuwTQwgLe4W1pNzyJXGqX5AU4LUNDK3mmaUapDLTyeftNT73LNXfLf96AEx6jvQ6firzWU6Kmt) |
+| Dec 6 19:42 | Phantom: market long | [`dmUrVnQj…b9mxZr`](https://explorer.solana.com/tx/dmUrVnQj2onfoxUMfVMxPBXAkC48G9tKPK7152FQd8c1PRf66ED2ZytdjVYGMdR74tKP4PQD9834JMFEkb9mxZr) |
+| Dec 6 19:43 | Phantom: close | [`c1yCtD8B…xMyMtB`](https://explorer.solana.com/tx/c1yCtD8B1bxYdt4rfxboJou1Nb4wxz4U51aBAAQwynFj5vqFKqJxtu5PUHwsjuew4shaEhoo1E76VDujJxMyMtB) |
+| Dec 6 20:29 | **Solflare**: market long (Lighthouse added, budget raised, lookups rebuilt; accepted) | [`5NkWuhQ8…tofCsu`](https://explorer.solana.com/tx/5NkWuhQ8N5svvvhRMFddk5Hx78NXDvLs3pA1DRjmwiPD4ScoD2wyULMjFJAeUKFWK2EJfm35o8Krq5pcDStofCsu) |
+| Dec 6 20:29 | Solflare: close | [`4C1v2Jts…ELQAbk`](https://explorer.solana.com/tx/4C1v2JtsJzfBZ2ZgHvffRwGtLbCN51N1xYy9DTC24oFgEiUfDobEkpvhJR3H5A5t5UFoePv6zargQsuLzsELQAbk) |
+| Dec 6 20:30 | Solflare: deposit | [`5sHHt8WH…UGvQGJ`](https://explorer.solana.com/tx/5sHHt8WHJbna6So4PftgzYWnPwvdTrWmvmxKFRxDwQH2W6RmrcezUN2zjVGVUui6FrkFqqdfb6xHSPrk6LUGvQGJ) |
+| Dec 6 20:30 | Solflare: withdraw | [`4y3Zv6j9…4aKkzP`](https://explorer.solana.com/tx/4y3Zv6j9pwQ6xKBxWC1qMUACSt52f8ZuJK6kBVRF7QPdD8CysDDCaSzvcT8s3WFddd8E27xocm8JmDH4c84aKkzP) |
+| Dec 8 11:24 | **Solflare**: deposit (recorded for the technical video) | [`5y1M3gMJ…Br8DsV`](https://explorer.solana.com/tx/5y1M3gMJQYLx7TWipDWSDXzZGuXbmTWJTqaAsxmHozr2kw4r9eRUr7mX3ppVybbVV6ALFnEnkW8Dd9SKAMBr8DsV) |
+| Dec 8 11:25 | Solflare: market long 0.04 SOL, 3×, isolated | [`3nsQTwHp…abyU8a`](https://explorer.solana.com/tx/3nsQTwHpVN7wxBqjJkBbnsnfBaoMM5hEEsAus9hWehce3d22p8h23bUTPTgN7v3aBFQHtNHSNDheDUiGFuabyU8a) |
+| Dec 8 11:28 | Solflare: close | [`4sr72bSK…oELXqc`](https://explorer.solana.com/tx/4sr72bSKcmLC6F2g8pmQ5pxPMcGTVqrHSLfycd5dUGVkDbX3Aiy4rmZSemL2WW7TTB69Ki4jExcG6awxQLoELXqc) |
 
 Every wallet-edited transaction is logged on our server with what the wallet changed, e.g.
 `[perps] wallet-edited transaction accepted: kind=order; added: lighthouse(d6,a1,signer,rw); budget changed (limit
